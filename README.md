@@ -20,19 +20,17 @@ Built for **SMBs, schools, nonprofits, and IT service providers (MSPs)** · Free
 
 ---
 
+<a id="english"></a>
+<details open>
+<summary><h2>🇬🇧 English</h2></summary>
+
 <div align="center">
 
-![ExodSync v2.5.0 — Complete 5-step workflow overview](./assets/exodsync-demo-overview.gif)
+![ExodSync v2.5.0 — Complete 5-step workflow overview](./assets/exodsync-demo-overview-en.gif)
 
 *Raw Excel file → File Health & Pre-Sync Diagnostic → Dry-Run Preview, Auto-Licensing & 15% Safety Lock → RAM PDF/QR Credential Slips → Clean Directory & SHA-256 Audit Receipt*
 
 </div>
-
----
-
-<a id="english"></a>
-<details open>
-<summary><h2>🇬🇧 English</h2></summary>
 
 ### Why ExodSync?
 
@@ -100,6 +98,14 @@ See the full [End User License Agreement (EULA)](https://exodsync.com/en/eula.ht
 <a id="francais"></a>
 <details>
 <summary><h2>🇫🇷 Français</h2></summary>
+
+<div align="center">
+
+![ExodSync v2.5.0 — Aperçu complet du parcours en 5 étapes](./assets/exodsync-demo-overview-fr.gif)
+
+*Fichier Excel brut → Santé du fichier & Diagnostic Pré-Synchro → Aperçu Dry-Run, Licences Auto & Verrou 15 % → Fiches PDF/QR en RAM → Annuaire propre & Reçu d'audit SHA-256*
+
+</div>
 
 ### Pourquoi ExodSync ?
 
