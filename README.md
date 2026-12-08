@@ -13,15 +13,17 @@
 
 ## 🌟 Key Features
 - **100% Local & GDPR-Friendly:** Zero third-party cloud intermediary and zero telemetry. ExodSync communicates directly from your Windows workstation to Microsoft Graph API.
-- **Smart Identity Matching:** Links your Excel or CSV rows to existing Microsoft Entra ID accounts using pseudonymized SHA-256 anchors, preventing duplicates and handling homonyms cleanly.
-- **Human-in-the-Loop Preview (*Dry-Run*):** Synchronization is always manual and supervised. Inspect creations, attribute updates, conflicts, and reversible soft-deletions step by step—protected by a 15% mass-deletion safety lock—before confirming execution.
-- **High-Speed `$batch` Engine:** Synchronize hundreds or thousands of user accounts and directory attributes in seconds with automatic Dead-Letter Queue (DLQ) retry for transient errors.
+- **Smart Identity Matching & File Health Guard:** Links your Excel (`.xlsx`, `.xls`), LibreOffice Calc (`.ods`), or CSV rows to existing Microsoft Entra ID accounts using pseudonymized SHA-256 anchors, preventing duplicates, isolating invalid rows into *Skipped rows*, and handling homonyms cleanly.
+- **Pre-Sync Diagnostic & Human-in-the-Loop Preview (*Dry-Run*):** Synchronization is always manual and supervised. Review live pre-sync diagnostics (permissions, license quotas, verified domains) and inspect creations, updates, conflicts, and reversible soft-deletions—protected by a 15% mass-deletion safety lock—before confirming execution.
+- **Automatic Multi-SKU Licensing:** Automatically assign a configured Microsoft 365 license per sub-profile on account creation or restoration, with service-plan toggles and non-blocking incremental consent (`LicenseAssignment.ReadWrite.All`).
+- **1-Click Word `.docx` Labels & RAM Credential Slips (PDF / QR / Outlook):** Print millimeter-calibrated Avery label sheets and badges directly in Microsoft Word or PDF, prepare Outlook draft emails with PDF slips attached, and keep temporary passwords strictly in RAM with automatic GDPR cleanup of temporary files.
+- **Substitutes & Temporary Accounts (Protected Expiry):** Onboard temporary staff, substitutes, or contractors in seconds with cloud-native expiry metadata stored directly on the Entra ID account (zero background service or hidden task). Active assignments are automatically protected from full-sync deletion and flagged for 1-click extension or 30-day recycle bin offboarding when expired.
+- **Groups & Classes (Free Office 365 A1 Compatible):** Synchronize assigned class/department groups with Dry-Run preview, detect and archive/clean up stale past-year or empty groups in bulk (100% compatible with free Office 365 A1), or build no-code dynamic group rules on Entra ID P1 / A3 tenants (`Group.ReadWrite.All` optional incremental consent).
+- **1-Click 30-Day Recycle Bin & SHA-256 Audit Receipts:** Restore soft-deleted users in one click inside *Active Users*, and verify every batch operation with a locally signed **SHA-256 audit receipt** (HTML/PDF export + simulated restoration preview, zero passwords saved).
 - **100% Microsoft Entra ID RBAC:** Interactive delegated sign-in (MFA compatible, zero local passwords) aligned with native Microsoft directory roles:
-  - **Global Administrator:** Full access, including *Settings* and multi-organization profiles.
-  - **User Administrator:** Synchronization (*Dashboard*, *Active Users*, *Manual Links*, *History*) without access to *Settings*.
-  - **Password Administrator / Helpdesk Administrator:** Restricted to *Active Users* for password resets only.
-- **Direct Excel & CSV Support:** Import standard `.xlsx`, `.xls`, or `.csv` exports without manual reformatting, with isolated synchronization sub-profiles (e.g., Students vs. Staff).
-- **Responsive Optimistic UI:** Instant local interface feedback during interactive actions while keeping full alignment with your Microsoft Entra ID directory.
+  - **Global Administrator:** Full access, including *Settings*, *Groups & Classes*, *Substitutes*, *Print & Labels*, and multi-organization profiles.
+  - **User Administrator:** Day-to-day synchronization, *Substitutes*, *Groups & Classes*, *Print & Labels*, and *History*, with *Settings* protected by the local Master Password.
+  - **Password Administrator / Helpdesk Administrator:** Strictly restricted to *Active Users* (password resets only) and *About*.
 - **Verified Mandatory Updates:** Built-in currency check via `https://exodsync.com/version.json` (with GitHub Releases fallback) and mandatory cryptographic **SHA-256** verification of every installer.
 
 ---
@@ -70,15 +72,17 @@ Please refer to the [End User License Agreement (EULA)](https://exodsync.com/en/
 
 ## 🌟 Fonctionnalités Principales
 - **100 % Local & Conforme RGPD :** Aucun serveur tiers intermédiaire et zéro télémétrie. ExodSync dialogue directement depuis votre poste Windows vers l'API Microsoft Graph.
-- **Rapprochement Intelligent des Identités :** Relie vos lignes Excel ou CSV aux comptes Microsoft Entra ID existants par ancrage pseudonymisé SHA-256, évitant les doublons et gérant proprement les homonymes.
-- **Prévisualisation Humaine (*Dry-Run*) :** La synchronisation est toujours manuelle et supervisée. Vérifiez étape par étape les créations, mises à jour d'attributs, conflits et suppressions réversibles vers la corbeille Entra ID — protégées par un verrou de sécurité à 15 % — avant validation.
-- **Moteur `$batch` Haute Performance :** Synchronisez des centaines ou milliers de comptes et d'attributs en quelques secondes, avec file de relance (DLQ) intégrée en cas d'erreur transitoire.
+- **Rapprochement Intelligent & Rapport Santé du Fichier :** Relie vos lignes Excel (`.xlsx`, `.xls`), LibreOffice Calc (`.ods`) ou CSV aux comptes Microsoft Entra ID existants par ancrage pseudonymisé SHA-256, isole les lignes douteuses dans les *Lignes écartées* et gère proprement les homonymes.
+- **Diagnostic Pré-Synchronisation & Aperçu Humain (*Dry-Run*) :** La synchronisation est toujours manuelle et supervisée. Consultez le diagnostic pré-synchro en direct (permissions, quotas de licences, domaines vérifiés) et vérifiez étape par étape les créations, mises à jour, conflits et suppressions réversibles — protégées par un verrou de sécurité à 15 % — avant validation.
+- **Licences Microsoft 365 Automatiques (Multi-SKU) :** Attribuez automatiquement la licence Microsoft 365 choisie par sous-profil lors de la création ou de la restauration d'un compte, avec gestion fine des applications incluses et consentement incrémental non bloquant (`LicenseAssignment.ReadWrite.All`).
+- **Étiquettes Word `.docx` 1 Clic & Fiches d'Identifiants PDF / QR / Outlook en RAM :** Imprimez en 1 clic des planches d'étiquettes Avery ou badges calibrés au millimètre dans Microsoft Word ou PDF, ouvrez des brouillons Outlook avec les fiches PDF jointes, et gardez les mots de passe temporaires uniquement en mémoire vive (RAM) avec purge RGPD automatique.
+- **Remplaçants & Comptes Temporaires (Échéance Protégée) :** Accueillez un remplaçant, stagiaire ou intervenant en quelques secondes avec date de fin ancrée directement sur le compte Microsoft Entra ID (zéro service caché en arrière-plan). Le compte est protégé par bouclier pendant sa mission lors des synchronisations complètes, puis signalé à l'échéance pour prolongation ou clôture vers la corbeille 30 jours.
+- **Groupes & Classes (Compatible Office 365 A1 Gratuit) :** Synchronisez vos groupes affectés par classe ou service avec aperçu avant envoi, détectez et archivez/nettoyez en lot les anciens groupes (100 % compatible Office 365 A1 gratuit), ou créez des groupes dynamiques sans code sur tenants Entra ID P1 / A3 (consentement incrémental `Group.ReadWrite.All`).
+- **Corbeille 30 Jours 1 Clic & Reçus d'Audit SHA-256 :** Restaurez un compte supprimé en 1 clic dans *Utilisateurs actifs* et conservez pour chaque opération un **reçu d'audit local signé SHA-256** (export HTML/PDF + simulation de restauration, zéro mot de passe stocké).
 - **RBAC 100 % Microsoft Entra ID :** Connexion interactive déléguée (compatible MFA, zéro mot de passe applicatif local) alignée sur les rôles natifs Microsoft :
-  - **Administrateur général :** Accès complet incluant les *Paramètres* et la gestion multi-établissements.
-  - **Administrateur d'utilisateurs :** Synchronisation (*Tableau de Bord*, *Utilisateurs actifs*, *Liaisons Manuelles*, *Historique*) sans accès aux *Paramètres*.
-  - **Administrateur de mots de passe / Support technique :** Accès restreint à *Utilisateurs actifs* uniquement pour réinitialiser les mots de passe.
-- **Fichiers Excel & CSV Standards :** Lisez directement vos exports `.xlsx`, `.xls` ou `.csv` sans retraitement préalable, avec sous-profils isolés (ex. Élèves vs Personnel).
-- **Interface Optimiste Réactive :** Retour visuel immédiat lors de vos actions interactives tout en restant fidèlement synchronisé avec l'annuaire Microsoft Entra ID.
+  - **Administrateur général :** Accès complet incluant *Paramètres*, *Groupes & Classes*, *Remplaçants*, *Impressions* et multi-organisations.
+  - **Administrateur d'utilisateurs :** Synchronisation quotidienne, *Remplaçants*, *Groupes & Classes*, *Impressions* et *Historique*, avec *Paramètres* protégés par le mot de passe maître local.
+  - **Administrateur de mots de passe / Support technique :** Accès strictement restreint à *Utilisateurs actifs* (réinitialisation de mot de passe uniquement) et *À propos*.
 - **Mises à Jour Obligatoires Vérifiées :** Contrôle de version via `https://exodsync.com/version.json` (avec repli GitHub Releases) et vérification cryptographique **SHA-256** obligatoire de chaque installeur.
 
 ---
