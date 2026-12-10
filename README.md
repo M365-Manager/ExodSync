@@ -38,6 +38,8 @@ Managing Microsoft 365 / Entra ID accounts from Excel or CSV exports usually mea
 
 **ExodSync `v2.5.0`** is a native **Windows 10 / 11 (64-bit)** desktop application that runs **100% locally** on your workstation and communicates directly with **Microsoft Graph API** using interactive delegated sign-in (OAuth 2.0 / PKCE, MFA-compatible). Every synchronization goes through an interactive **Dry-Run preview** with human validation before any change is written to your tenant.
 
+For **schools and education tenants**, ExodSync also provides a free, zero-telemetry local alternative (or companion) to **Microsoft School Data Sync (SDS)** and per-user paid consoles such as **Teamy** for synchronizing Excel/CSV rosters (ProEco, Creos, Siècle, Pronote) to Microsoft Entra ID, automating multi-SKU licensing, printing RAM-only PDF/QR slips, and delegating front-office password resets.
+
 ### Key Capabilities (`v2.5.0`)
 
 | Area | What ExodSync does |
@@ -45,7 +47,7 @@ Managing Microsoft 365 / Entra ID accounts from Excel or CSV exports usually mea
 | **Excel / CSV / ODS Sync & Cleanup** | Create, update, and clean up Microsoft Entra ID user accounts from `.xlsx`, `.xls`, `.ods`, or `.csv` files. Pseudonymized SHA-256 anchors prevent duplicates, handle homonyms cleanly, and isolate malformed rows into *Skipped rows* before any write. |
 | **Pre-Sync Diagnostic & 15% Safety Lock** | Live pre-flight checks verify Microsoft Graph permissions, available license quotas, verified domains, and your signed-in role before execution. A built-in **15% mass-deletion safety lock** prevents accidental wipes from truncated exports; deletions remain reversible in the **30-day Entra ID Recycle Bin** (1-click restore built in). |
 | **Automatic Multi-SKU Licensing** | Automatically assign the right Microsoft 365 SKU per profile on user creation or restoration, with automatic `usageLocation` detection, granular service-plan toggles, and non-blocking incremental consent (`LicenseAssignment.ReadWrite.All`). |
-| **RAM Credential Slips (Word / PDF / QR / Outlook)** | Print millimeter-calibrated Avery labels (`.docx` / PDF) and credential slips with `office.com` QR codes, or prepare Outlook draft emails with PDF slips attached. Temporary passwords stay **strictly in RAM**—never written to disk or history. |
+| **RAM Credential Slips (Word / PDF / QR / Outlook)** | Print millimeter-calibrated Avery labels (`.docx` / PDF) and credential slips with `office.com` QR codes, or prepare Outlook draft emails with PDF slips attached. Temporary passwords stay **strictly in RAM** (never written to logs, audit history, or persistent disk cache). |
 | **2-Click Password Reset Delegation (Native Entra RBAC)** | Delegate day-to-day password resets to helpdesk or administrative staff using native Microsoft Entra ID roles (**Password Administrator** / **Helpdesk Administrator**). Restricted staff only see *Active Users* (password reset only) and *About*. |
 | **Substitutes, Groups & SHA-256 Audit Receipts** | Onboard temporary staff with cloud-native protected expiry metadata (zero hidden background service), manage and archive stale groups/classes (100% compatible with free Office 365 A1, plus no-code dynamic rules on Entra ID P1/A3), and export verifiable local **SHA-256 audit receipts** (HTML/PDF, zero passwords stored). |
 
@@ -85,6 +87,7 @@ Managing Microsoft 365 / Entra ID accounts from Excel or CSV exports usually mea
   - [Clean Up Inactive & Stale Microsoft 365 Accounts](https://exodsync.com/en/guide-clean-up-inactive-microsoft-365-accounts.html)
   - [Delegate Microsoft 365 Password Resets Safely](https://exodsync.com/en/guide-delegate-microsoft-365-password-reset-non-it.html)
 - ⚖️ **Alternatives & Comparison:** [exodsync.com/en/alternatives.html](https://exodsync.com/en/alternatives.html)
+  - 🎓 [ExodSync vs Teamy & Microsoft School Data Sync (SDS)](https://exodsync.com/en/teamy-alternative.html)
 
 ### License
 
@@ -112,6 +115,8 @@ See the full [End User License Agreement (EULA)](https://exodsync.com/en/eula.ht
 Gérer des comptes Microsoft 365 / Entra ID depuis des fichiers Excel ou CSV oblige souvent à jongler entre scripts PowerShell, erreurs d'encodage d'accents ou plateformes SaaS coûteuses par utilisateur.
 
 **ExodSync `v2.5.0`** est une application de bureau native **Windows 10 / 11 (64-bit)** qui s'exécute **100 % en local** sur votre poste et dialogue directement avec l'**API Microsoft Graph** en authentification interactive déléguée (OAuth 2.0 / PKCE, compatible MFA). Chaque synchronisation passe par une **prévisualisation humaine interactive (*Dry-Run*)** avant toute écriture dans votre tenant.
+
+Dans l'**enseignement (Microsoft 365 Education)**, ExodSync constitue également une alternative locale gratuite et sans télémétrie (ou un complément) à **Microsoft School Data Sync (SDS)** et aux consoles facturées par utilisateur comme **Teamy** pour synchroniser vos exports Excel/CSV (ProEco, Creos, Siècle, Pronote) vers Entra ID, attribuer des licences multi-SKU, imprimer des fiches PDF/QR en RAM et déléguer les mots de passe au secrétariat.
 
 ### Fonctionnalités Clés (`v2.5.0`)
 
@@ -160,6 +165,7 @@ Gérer des comptes Microsoft 365 / Entra ID depuis des fichiers Excel ou CSV obl
   - [Nettoyer les anciens comptes Microsoft 365 sans risque](https://exodsync.com/guide-nettoyer-anciens-comptes-microsoft-365.html)
   - [Déléguer la réinitialisation de mot de passe Microsoft 365](https://exodsync.com/guide-deleguer-reinitialisation-mot-de-passe-microsoft-365.html)
 - ⚖️ **Alternatives & Comparatif :** [exodsync.com/alternatives.html](https://exodsync.com/alternatives.html)
+  - 🎓 [ExodSync vs Teamy & Microsoft School Data Sync (SDS)](https://exodsync.com/alternative-teamy.html)
 
 ### Licence
 
